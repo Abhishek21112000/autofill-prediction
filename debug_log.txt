@@ -1,0 +1,13 @@
+Parsing real estate fields. Text len: 13495
+First 50 chars: {
+  "basicInformation.name": "Sunset Plaza Commerc
+JSON parse successful. Keys found: 271
+Attempting to extract from C:\Users\kanig\AppData\Local\Temp\tmp0o1frm_p.doc
+Extraction successful. Text length: 13241
+First 100 chars: {  "basicInformation.name": "Test Property 101",  "basicInformation.propertyType": "Industrial", 
+Parsing real estate fields. Text len: 13240
+First 50 chars: {  "basicInformation.name": "Test Property 101",
+JSON parse successful. Keys found: 271
+Attempting to extract from C:\Users\kanig\AppData\Local\Temp\tmp2t57xw15.doc
+Extraction successful. Text length: 13241
+First 100 chars: {  "basicInformation.name": "Test Property 101",  "basicInformation.propertyType": "Industrial", 

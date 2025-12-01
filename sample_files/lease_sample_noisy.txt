@@ -1,0 +1,33 @@
+LEASe AGREEMENT
+
+Doc Type - Residential Lease Agreement
+
+Address  : 123 Main St Apt 4B, Springfield CA 94105
+Unit - Apt 4B
+Beds: 2    Bath s - 1.5
+Sq Ft: 850
+
+Landlord: Jane Smith
+Landlord Email – jane.smith (at) example dot com
+Landlord Tel: +1 (555) 123 4567
+
+Tenant Name  : Abhishek kaniganti	
+Email –  
+Number - !3139956815
+
+Lease Term
+Data : 22/23/2025
+End Date - 06/30/2026
+Rent : $1,350.00
+Deposit : $1,350
+Payment due on the 1st of each month
+
+Utilities: water incl.; tenant pays electric
+Pets allowed: Yes (pet deposit $250)
+Smoking: No
+
+Signatures
+Landlord Sig : ____________________   Date : 07/01/2025
+Tenant Sig : ______________________  Date : 07/01/2025
+
+OCR notes: This file intentionally includes punctuation/dash variants, missing characters, and common OCR artifacts such as "(at)" or "dot" in emails, stray exclamation marks in numbers, and unusual date formats to test parser robustness.

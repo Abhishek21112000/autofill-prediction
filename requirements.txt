@@ -1,0 +1,13 @@
+fastapi==0.95.2
+uvicorn[standard]==0.22.0
+pillow==10.0.1
+pdf2image==1.16.0
+python-docx==0.8.11
+paddleocr==2.6.0
+playwright==1.40.0
+requests==2.31.0
+
+# Note: paddlepaddle (the backend for paddleocr) often requires platform-specific wheels.
+# Install paddlepaddle following the official instructions for your OS and CUDA setup:
+# https://www.paddlepaddle.org.cn/install/quick
+python-multipart==0.0.6

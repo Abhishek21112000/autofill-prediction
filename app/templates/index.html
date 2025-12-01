@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Autofill OCR Demo</title>
+    <script src="/static/script.js" defer></script>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; }
+      label { display:block; margin-top:12px }
+      input, textarea { width: 100%; padding:8px }
+      .row { display:flex; gap:16px }
+      .col { flex:1 }
+    </style>
+  </head>
+  <body>
+    <h2>Upload a file to extract text and autofill</h2>
+    <input id="fileInput" type="file" />
+    <button id="uploadBtn">Upload & Extract</button>
+
+    <h3>Form (autofilled)</h3>
+    <label>Name</label>
+    <input id="name" />
+
+    <label>Email</label>
+    <input id="email" />
+
+    <label>Tenant Phone</label>
+    <input id="phone" />
+
+    <h4>Property</h4>
+    <label>Address</label>
+    <input id="address_full" />
+
+    <label>Unit</label>
+    <input id="unit" />
+
+    <label>City</label>
+    <input id="city" />
+
+    <label>State</label>
+    <input id="state" />
+
+    <label>Zipcode</label>
+    <input id="zipcode" />
+
+    <label>Bedrooms</label>
+    <input id="bedrooms" />
+
+    <label>Bathrooms</label>
+    <input id="bathrooms" />
+
+    <label>Sqft</label>
+    <input id="sqft" />
+
+    <h4>Lease</h4>
+    <label>Rent Amount</label>
+    <input id="rent_amount" />
+
+    <label>Security Deposit</label>
+    <input id="security_deposit" />
+
+    <label>Payment Due Day</label>
+    <input id="payment_due_day" />
+
+    <label>Start Date</label>
+    <input id="start_date" />
+
+    <label>End Date</label>
+    <input id="end_date" />
+    <label>Date</label>
+    <input id="date" />
+
+  <label>Extracted Text</label>
+  <textarea id="rawText" rows="10"></textarea>
+
+  <h4>Parser debug</h4>
+  <pre id="debugPanel" style="background:#f7f7f7;padding:8px;border:1px solid #ddd;max-height:200px;overflow:auto"></pre>
+
+    <!-- Frontend logic lives in /static/script.js (included in the <head> with defer) -->
+  </body>
+</html>

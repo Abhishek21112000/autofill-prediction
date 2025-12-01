@@ -1,0 +1,516 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Real Estate Autofill</title>
+    <script src="/static/script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --border-color: #333;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-color: #3498db;
+            --input-bg: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--bg-color);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--text-primary);
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .section {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        input {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.9em;
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9em;
+        }
+
+        th {
+            background: #252525;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75em;
+            letter-spacing: 0.5px;
+            position: sticky;
+            left: 0;
+        }
+
+        td:first-child {
+            position: sticky;
+            left: 0;
+            background: var(--surface-color);
+            z-index: 1;
+            border-right: 1px solid var(--border-color);
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        td input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid transparent;
+            text-align: right;
+        }
+
+        td input:hover {
+            border-color: #444;
+        }
+
+        td input:focus {
+            background: var(--input-bg);
+            border-color: var(--accent-color);
+        }
+
+        .upload-area {
+            background: var(--surface-color);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        textarea {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-family: monospace;
+            padding: 15px;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h1>Real Estate Deal Autofill</h1>
+        </div>
+
+        <div class="upload-area">
+            <h3>Upload Offering Memorandum or Rent Roll</h3>
+            <input id="fileInput" type="file" style="display:none"
+                onchange="document.getElementById('fileName').innerText = this.files[0].name" />
+            <button onclick="document.getElementById('fileInput').click()"
+                style="margin-right:10px; background:#444;">Select File</button>
+            <span id="fileName" style="color:var(--text-secondary); margin-right:20px;">No file selected</span>
+            <button id="uploadBtn" type="button">Upload & Extract</button>
+        </div>
+
+        <div id="formArea">
+            <!-- Basic Info & Property Details Grid -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+
+                <!-- Basic Info -->
+                <div class="section">
+                    <div class="section-title">Basic Information</div>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="field-group"><label>Name</label><input id="basicInformation.name" /></div>
+                        <div class="field-group"><label>Property Type</label><input
+                                id="basicInformation.propertyType" /></div>
+                        <div class="field-group"><label>Status</label><input id="basicInformation.status" /></div>
+                        <div class="field-group"><label>Fund</label><input id="basicInformation.fund" /></div>
+                        <div class="field-group" style="grid-column: span 2;"><label>Address</label><input
+                                id="basicInformation.address" /></div>
+                        <div class="field-group"><label>City</label><input id="basicInformation.city" /></div>
+                        <div class="field-group"><label>State</label><input id="basicInformation.state" /></div>
+                        <div class="field-group"><label>Zipcode</label><input id="basicInformation.zipcode" /></div>
+                    </div>
+                </div>
+
+                <!-- Property Details -->
+                <div class="section">
+                    <div class="section-title">Property Details</div>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="field-group"><label>Year Built</label><input id="propertyDetails.year_built" />
+                        </div>
+                        <div class="field-group"><label>Square Footage</label><input
+                                id="propertyDetails.square_footage" /></div>
+                        <div class="field-group"><label>PSF</label><input id="propertyDetails.psf" /></div>
+                        <div class="field-group"><label>Area Unit</label><input id="propertyDetails.area_unit" /></div>
+                        <div class="field-group"><label>Units</label><input id="propertyDetails.units" /></div>
+                        <div class="field-group"><label>Landlord Name</label><input
+                                id="propertyDetails.landlord_name" /></div>
+                        <div class="field-group" style="grid-column: span 2;"><label>Landlord Address</label><input
+                                id="propertyDetails.landlord_address" /></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financials & Acquisition -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                <div class="section">
+                    <div class="section-title">Financials & Characteristics</div>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="field-group"><label>Analysis Start</label><input
+                                id="propertyFinancialsAndCharacteristics.analysis_start" /></div>
+                        <div class="field-group"><label>Analysis Period (Yrs)</label><input
+                                id="propertyFinancialsAndCharacteristics.analysis_period" /></div>
+                        <div class="field-group"><label>Exit Valuation NOI</label><input
+                                id="propertyFinancialsAndCharacteristics.exit_valuation_noi" /></div>
+                        <div class="field-group"><label>Exit Cap Rate Growth</label><input
+                                id="propertyFinancialsAndCharacteristics.exit_cap_rate_growth" /></div>
+                        <div class="field-group"><label>Market Cap Rate</label><input
+                                id="propertyFinancialsAndCharacteristics.market_cap_rate" /></div>
+                        <div class="field-group"><label>Discount Rate</label><input
+                                id="propertyFinancialsAndCharacteristics.discount_rate" /></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Acquisition Information</div>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="field-group"><label>Purchase Price Method</label><input
+                                id="acquisitionInformation.purchase_price_method" /></div>
+                        <div class="field-group"><label>Purchase Price</label><input
+                                id="acquisitionInformation.purchase_price" /></div>
+                        <div class="field-group"><label>Upfront Capex</label><input
+                                id="acquisitionInformation.upfront_capex" /></div>
+                        <div class="field-group"><label>Due Diligence Costs</label><input
+                                id="acquisitionInformation.due_diligence_costs" /></div>
+                        <div class="field-group"><label>Selling Cost at Exit</label><input
+                                id="acquisitionInformation.selling_cost_at_exit" /></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assumptions -->
+            <div class="section">
+                <div class="section-title">Assumptions</div>
+                <div class="grid">
+                    <div class="field-group"><label>Interest Rate</label><input
+                            id="assumptions.financing.interest_rate_fin_assumptions" /></div>
+                    <div class="field-group"><label>Years Interest Only</label><input
+                            id="assumptions.financing.years_interest_only" /></div>
+                    <div class="field-group"><label>Amortization Period</label><input
+                            id="assumptions.financing.amortization_period" /></div>
+                    <div class="field-group"><label>Loan Term</label><input id="assumptions.financing.loan_term" />
+                    </div>
+                    <div class="field-group"><label>LTV</label><input id="assumptions.financing.loan_to_value" /></div>
+                    <div class="field-group"><label>Lender Fees</label><input id="assumptions.financing.lender_fees" />
+                    </div>
+                    <div class="field-group"><label>Vacancy Rate</label><input
+                            id="assumptions.operating.vacancy_rate" /></div>
+                    <div class="field-group"><label>Management Fee</label><input
+                            id="assumptions.operating.management_fee" /></div>
+                </div>
+            </div>
+
+            <!-- Cash Flow Historical Data Inputs (Table) -->
+            <div class="section">
+                <div class="section-title">Cash Flow Historical Data Inputs</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 250px;">Category</th>
+                                <th>Year 0</th>
+                                <th>T12</th>
+                                <th>Pro Forma (Yr 1)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cashFlowsTableBody">
+                            <!-- Generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tenant Profile (Table) -->
+            <div class="section">
+                <div class="section-title">Tenant Profile</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 250px;">Category</th>
+                                <th>Year 0</th>
+                                <th>T12</th>
+                                <th>Pro Forma</th>
+                                <!-- Generate Years 1-15 -->
+                                <script>
+                                    for (let i = 1; i <= 15; i++) document.write(`<th>Year ${i}</th>`);
+                                </script>
+                            </tr>
+                        </thead>
+                        <tbody id="tenantProfileTableBody">
+                            <!-- Generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Annual Projections (Growth Rates) (Table) -->
+            <div class="section">
+                <div class="section-title">Annual Projections</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 250px;">Category</th>
+                                <!-- Generate Years 1-15 -->
+                                <script>
+                                    for (let i = 1; i <= 15; i++) document.write(`<th>Year ${i}</th>`);
+                                </script>
+                            </tr>
+                        </thead>
+                        <tbody id="growthRatesTableBody">
+                            <!-- Generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">Extracted Text (Debug)</div>
+            <textarea id="rawText" rows="5"></textarea>
+        </div>
+
+    </div>
+
+    <script>
+        // Generate table rows on page load
+        (function () {
+            // Cash Flows Table
+            const cfRows = [
+                { label: "+ Base Rent ($)", key: "baseRent" },
+                { label: "+ Recovery Income ($)", key: "recoveryIncome" },
+                { label: "+ Other Income ($)", key: "otherIncome" },
+                { label: "- Rent Abatement ($)", key: "rentAbatement" },
+                { label: "- Vacancy Amount ($)", key: "vacancyAmount" },
+                { label: "- Marketing ($)", key: "marketing" },
+                { label: "- Administrative ($)", key: "administrative" },
+                { label: "- Utilities ($)", key: "utilities" },
+                { label: "- Payroll ($)", key: "payroll" },
+                { label: "- Repair & Maintenance ($)", key: "repairAndMaintenance" },
+                { label: "- Mgmt of EGR ($)", key: "mgmtOfEGR" },
+                { label: "- Insurance ($)", key: "insurance" },
+                { label: "- Taxes ($)", key: "taxes" }
+            ];
+            const cfCols = ["year_0", "t12", "pro_forma_yr1"];
+            const cfBody = document.getElementById('cashFlowsTableBody');
+
+            cfRows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${row.label}</td>`;
+                cfCols.forEach(col => {
+                    const td = document.createElement('td');
+                    td.innerHTML = `<input id="cashFlows.${col}.${row.key}" placeholder="0.00" />`;
+                    tr.appendChild(td);
+                });
+                cfBody.appendChild(tr);
+            });
+
+            // Tenant Profile Table
+            const tpRows = [
+                { label: "- Rent Abatement ($)", key: "rentAbatement" },
+                { label: "+/- Other Adjustments ($)", key: "otherAdjustments" },
+                { label: "- Tenant Improvements ($)", key: "tenant_improvements" },
+                { label: "- Leasing Commissions ($)", key: "leasing_commissions" },
+                { label: "- CapEx Reserves ($)", key: "capital_reserves" },
+                { label: "- Misc CapEx ($)", key: "misc_capex" }
+            ];
+            const tpCols = ["year_0", "t12", "pro_forma_yr1"];
+            for (let i = 1; i <= 15; i++) tpCols.push(`year_${i}`);
+            const tpBody = document.getElementById('tenantProfileTableBody');
+
+            tpRows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${row.label}</td>`;
+                tpCols.forEach(col => {
+                    const td = document.createElement('td');
+                    td.innerHTML = `<input id="tenantInfo.${col}.${row.key}" placeholder="0.00" />`;
+                    tr.appendChild(td);
+                });
+                tpBody.appendChild(tr);
+            });
+
+            // Growth Rates Table
+            const grRows = [
+                { label: "Vacancy Growth (%)", key: "vacancyGrowthRate" },
+                { label: "Income Growth Rate (%)", key: "incomeGrowthRate" },
+                { label: "Opex Growth Excl. Taxes Rate (%)", key: "opexGrowthExcludingTaxesRate" },
+                { label: "Property Tax Growth Rate (%)", key: "propertyTaxGrowthRate" },
+                { label: "CapEx Growth Rate (%)", key: "capExGrowthRate" },
+                { label: "Property Management Fee Rate (%)", key: "propertyManagementFeeRate" }
+            ];
+            const grBody = document.getElementById('growthRatesTableBody');
+
+            grRows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${row.label}</td>`;
+                for (let i = 1; i <= 15; i++) {
+                    const td = document.createElement('td');
+                    td.innerHTML = `<input id="growthRates.year_${i}.${row.key}" placeholder="0.00" />`;
+                    tr.appendChild(td);
+                }
+                grBody.appendChild(tr);
+            });
+        })();
+
+        // Upload handler
+        document.getElementById('uploadBtn').addEventListener('click', async () => {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            if (!file) return alert('Please select a file');
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const btn = document.getElementById('uploadBtn');
+            const originalText = btn.innerText;
+            btn.innerText = 'Processing...';
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            try {
+                const res = await fetch('/upload/real-estate', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    return;
+                }
+
+                document.getElementById('rawText').value = data.text || '';
+
+                // Flatten and populate
+                const fields = data.fields || {};
+                let filled = 0;
+                for (const [key, value] of Object.entries(fields)) {
+                    const el = document.getElementById(key);
+                    if (el) {
+                        el.value = value;
+                        filled++;
+                    } else {
+                        console.warn(`Field not found: ${key}`);
+                    }
+                }
+
+                console.log(`Filled ${filled} out of ${Object.keys(fields).length} fields`);
+
+            } catch (e) {
+                console.error(e);
+                alert('Upload failed: ' + e.message);
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.style.opacity = "1";
+            }
+        });
+    </script>
+</body>
+
+</html>
